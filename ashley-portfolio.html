@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashley Amezaga | HCI Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3rem;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: #1a1a1a;
+        }
+
+        .skill-category p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            gap: 6rem;
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .project:nth-child(even) {
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .project:nth-child(even) .project-image {
+            order: 2;
+        }
+
+        .project-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f0f0f0;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .project-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .project-info p {
+            color: #444;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 8rem 3rem;
+        }
+
+        .contact h2 {
+            margin-bottom: 2rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-links a:hover {
+            opacity: 0.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .about-content,
+            .project,
+            .project:nth-child(even) {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project:nth-child(even) .project-image {
+                order: 0;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav ul {
+                display: none;
+            }
+        }
+
+        /* Placeholder for images */
+        .image-placeholder {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Ashley Amezaga</a>
+            <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Designing <span class="gradient-text">human-centered</span> technology for wellbeing</h1>
+            <p>HCI Designer & New Media Artist crafting interactive experiences that support mental wellness through embodied interaction and therapeutic design</p>
+            <div style="margin-top: 2rem;">
+                <a href="#work" class="btn">View Work</a>
+                <a href="Ashley_Amezaga_Resume_CMU_MHCI.docx" class="btn btn-secondary" download>Resume</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="work">
+        <h2>Selected Work</h2>
+        <div class="projects-grid">
+            
+            <!-- The Noosphere -->
+            <div class="project">
+                <div class="project-image">
+                    <img src="noosphere-1.jpg" alt="The Noosphere immersive installation with purple and pink lighting">
+                </div>
+                <div class="project-info">
+                    <h3>The Noosphere</h3>
+                    <span class="project-date">May 2025 • Capstone Thesis Project</span>
+                    <p>Multimodal interactive installation exploring how ambient computing systems can support mental wellness. Engineered synchronized audio-visual environment to investigate embodied interaction and nervous system co-regulation through EMDR-informed design.</p>
+                    <p>Created immersive infinity room using iridescent mylar, responsive LED lighting, and 3D spatialized audio to demonstrate the potential for calm computing to facilitate human wellbeing. Accompanied by comprehensive thesis examining immersive interactive systems for therapeutic applications.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">p5.js</span>
+                        <span class="tech-tag">Arduino ESP32</span>
+                        <span class="tech-tag">VCV Rack</span>
+                        <span class="tech-tag">Embodied Interaction</span>
+                        <span class="tech-tag">EMDR Therapy</span>
+                        <span class="tech-tag">Spatial Audio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primal Therapy -->
+            <div class="project">
+                <div class="project-image image-placeholder">
+                    <span>[Primal Therapy Installation Image]</span>
+                </div>
+                <div class="project-info">
+                    <h3>Primal Therapy</h3>
+                    <span class="project-date">November 2024 • Interactive Installation</span>
+                    <p>Audio-reactive installation that responds to ambient sound levels, rewarding loud vocalizations with dynamic mandala projections. Explored emotional catharsis and radical expression through interactive technology.</p>
+                    <p>Implemented real-time audio analysis and generative graphics using p5.js, Arduino microcontrollers, and multi-projector setup. Successfully engaged diverse audiences in playful interaction, demonstrating understanding of user behavior and designing for spontaneous participation.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">p5.js</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">Audio Analysis</span>
+                        <span class="tech-tag">Generative Graphics</span>
+                        <span class="tech-tag">User Engagement</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Europa Menu Redesign -->
+            <div class="project">
+                <div class="project-image image-placeholder">
+                    <span>[Europa Menu Design Image]</span>
+                </div>
+                <div class="project-info">
+                    <h3>Europa Bar & Café Menu Redesign</h3>
+                    <span class="project-date">2024 • UX Design & Business Impact</span>
+                    <p>Complete redesign of all restaurant menus using Adobe Illustrator and InDesign, approaching the challenge as a user experience problem rather than purely visual design.</p>
+                    <p>Resulted in measurable business impact with daily sales increasing from $1.1k to $1.5k on slow days (~36% increase). Demonstrates how thoughtful, user-centered design creates tangible value and improves customer experience.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Adobe Illustrator</span>
+                        <span class="tech-tag">Adobe InDesign</span>
+                        <span class="tech-tag">UX Design</span>
+                        <span class="tech-tag">Information Architecture</span>
+                        <span class="tech-tag">Business Impact</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time to Go Home -->
+            <div class="project">
+                <div class="project-image image-placeholder">
+                    <span>[Time to Go Home Screenshot]</span>
+                </div>
+                <div class="project-info">
+                    <h3>Time to Go Home</h3>
+                    <span class="project-date">September 2024 • Interactive Narrative</span>
+                    <p>Interactive 6-page short story where user clicks advance the narrative, exploring agency in digital storytelling. Follows Victoria walking home from work at night and discovering a portal to another realm.</p>
+                    <p>All visual assets designed in Procreate and integrated to create cohesive user experience. Demonstrates understanding of user agency and interaction design in narrative contexts.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">p5.js</span>
+                        <span class="tech-tag">Procreate</span>
+                        <span class="tech-tag">Interactive Storytelling</span>
+                        <span class="tech-tag">User Agency</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Space It Out -->
+            <div class="project">
+                <div class="project-image image-placeholder">
+                    <span>[Space It Out Book Cover]</span>
+                </div>
+                <div class="project-info">
+                    <h3>Space It Out: Typography Book</h3>
+                    <span class="project-date">December 2024 • Publication Design</span>
+                    <p>Authored, designed, and published comprehensive 37-page typography book exploring typographic principles. Applied systematic layout and information architecture throughout.</p>
+                    <p>Demonstrates foundational design skills essential for interface design, including grid systems, typographic hierarchies, and long-form content organization.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Adobe InDesign</span>
+                        <span class="tech-tag">Typography</span>
+                        <span class="tech-tag">Information Architecture</span>
+                        <span class="tech-tag">Publication Design</span>
+                    </div>
+                    <a href="https://heyzine.com/flip-book/cfd173e127.html" target="_blank" style="display: inline-block; margin-top: 1rem; color: #667eea; text-decoration: none;">View Published Book →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm Ashley Amezaga, an HCI designer and new media artist with a BFA in New Media and Design from UNC Greensboro. My work exists at the intersection of technology, design, and human wellbeing.</p>
+                
+                <p>Through interactive installations like <em>The Noosphere</em> and <em>Primal Therapy</em>, I explore how ambient computing and embodied interaction can support mental wellness. My approach integrates principles from therapeutic psychology (EMDR, co-regulation) with technical implementation (p5.js, Arduino, spatial audio) to create experiences that heal rather than stress.</p>
+                
+                <p>As a first-generation college student who navigated my own mental health challenges while working 25-30 hours weekly through undergrad, I'm driven to design technology that supports people facing similar struggles. I believe the future of HCI lies in creating systems that prioritize human flourishing over constant engagement.</p>
+
+                <p>Currently applying to HCI master's programs to deepen my research and design capabilities, with the goal of leading teams that create more humane, supportive technology.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Design</h3>
+                    <p>Adobe Creative Suite (Illustrator, InDesign, XD, Photoshop, After Effects, Premiere Pro), Procreate, Figma, UI/UX Design</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Development</h3>
+                    <p>JavaScript, HTML, CSS, p5.js, Visual Studio Code, C++ (Arduino), Physical Computing</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Experience Design</h3>
+                    <p>Audio-Reactive Systems, Immersive Installation Design, Sensor Integration, Real-Time Interface Development, Embodied Interaction</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Research Interests</h3>
+                    <p>Affective Computing, Calm Technology, Therapeutic Design, Mental Health & HCI, Multimodal Interaction, Ambient Intelligence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Let's Connect</h2>
+        <p>I'm always interested in discussing HCI, therapeutic design, or collaboration opportunities.</p>
+        <div class="contact-links">
+            <a href="mailto:ashleyaamezaga@gmail.com">ashleyaamezaga@gmail.com</a>
+            <a href="tel:7047758677">704-775-8677</a>
+            <a href="https://www.linkedin.com/in/ashleyamezaga" target="_blank">LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Ashley Amezaga. Designed & developed with care.</p>
+    </footer>
+
+</body>
+</html>
